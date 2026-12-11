@@ -1,0 +1,1636 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Đề cương trắc nghiệm Giáo dục công dân 6 - Kết nối tri thức với cuộc sống</title>
+<style>
+  :root {
+    --primary: #c41e3a;
+    --secondary: #1a5276;
+    --accent: #27ae60;
+    --bg: #f8f9fa;
+    --card: #ffffff;
+    --text: #2c3e50;
+    --correct: #d4edda;
+    --wrong: #f8d7da;
+    --border: #dee2e6;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+    color: var(--text);
+    line-height: 1.6;
+    padding: 20px;
+  }
+  .container {
+    max-width: 920px;
+    margin: 0 auto;
+    background: var(--card);
+    border-radius: 16px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+    overflow: hidden;
+  }
+  header {
+    background: linear-gradient(135deg, var(--primary), #e74c3c);
+    color: white;
+    padding: 28px 30px;
+    text-align: center;
+  }
+  header h1 {
+    font-size: 1.7rem;
+    margin-bottom: 6px;
+  }
+  header p {
+    opacity: 0.95;
+    font-size: 0.95rem;
+  }
+  .info-box {
+    background: #fff3cd;
+    border-left: 5px solid #ffc107;
+    padding: 14px 22px;
+    margin: 18px 25px;
+    border-radius: 0 8px 8px 0;
+    font-size: 0.93rem;
+  }
+
+  /* ===== MENU NÚT BẤM ===== */
+  .menu-bar {
+    background: #f1f3f5;
+    padding: 16px 20px;
+    border-bottom: 2px solid #dee2e6;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+  .menu-title {
+    font-weight: 700;
+    color: var(--secondary);
+    margin-bottom: 10px;
+    font-size: 0.95rem;
+  }
+  .menu-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .menu-btn {
+    background: white;
+    border: 2px solid var(--secondary);
+    color: var(--secondary);
+    padding: 8px 14px;
+    border-radius: 50px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .menu-btn:hover {
+    background: var(--secondary);
+    color: white;
+    transform: translateY(-1px);
+  }
+  .menu-btn.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: white;
+    box-shadow: 0 3px 10px rgba(196,30,58,0.3);
+  }
+  .menu-btn.all-btn {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .menu-btn.all-btn:hover,
+  .menu-btn.all-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: white;
+  }
+
+  .quiz-section {
+    padding: 15px 25px 30px;
+  }
+  .lesson-block {
+    display: none;
+  }
+  .lesson-block.active {
+    display: block;
+  }
+  .lesson-title {
+    background: var(--secondary);
+    color: white;
+    padding: 12px 18px;
+    border-radius: 8px;
+    margin: 20px 0 14px;
+    font-size: 1.1rem;
+    font-weight: 600;
+  }
+  .question {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin-bottom: 16px;
+    transition: all 0.3s;
+  }
+  .question:hover {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  }
+  .question.correct {
+    background: var(--correct);
+    border-color: #28a745;
+  }
+  .question.wrong {
+    background: var(--wrong);
+    border-color: #dc3545;
+  }
+  .q-number {
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 6px;
+    font-size: 1.02rem;
+  }
+  .q-text {
+    margin-bottom: 10px;
+    font-size: 0.98rem;
+  }
+  .options label {
+    display: block;
+    padding: 7px 11px;
+    margin: 3px 0;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .options label:hover {
+    background: #e9ecef;
+  }
+  .options input[type="radio"] {
+    margin-right: 9px;
+    transform: scale(1.12);
+    cursor: pointer;
+  }
+  .answer-key {
+    display: none;
+    margin-top: 12px;
+    padding: 10px 14px;
+    background: #e8f5e9;
+    border-left: 4px solid var(--accent);
+    border-radius: 0 6px 6px 0;
+    font-size: 0.9rem;
+  }
+  .question.show-answer .answer-key {
+    display: block;
+  }
+  .question.correct {
+    background: #d4edda;
+    border-color: #28a745;
+  }
+  .question.wrong {
+    background: #f8d7da;
+    border-color: #dc3545;
+  }
+  .question.correct .answer-key {
+    background: #c3e6cb;
+    border-left-color: #28a745;
+  }
+  .question.wrong .answer-key {
+    background: #f5c6cb;
+    border-left-color: #dc3545;
+  }
+  .result-area {
+    text-align: center;
+    padding: 28px 20px;
+    background: #f1f8e9;
+    border-top: 3px solid var(--accent);
+  }
+  #score-display {
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: var(--secondary);
+    margin-bottom: 14px;
+  }
+  .btn {
+    background: linear-gradient(135deg, var(--primary), #e74c3c);
+    color: white;
+    border: none;
+    padding: 13px 36px;
+    font-size: 1.05rem;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 15px rgba(196, 30, 58, 0.3);
+  }
+  .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(196, 30, 58, 0.4);
+  }
+  .btn-secondary {
+    background: linear-gradient(135deg, var(--secondary), #2980b9);
+    margin-left: 10px;
+  }
+  footer {
+    text-align: center;
+    padding: 18px;
+    font-size: 0.85rem;
+    color: #7f8c8d;
+    background: #f8f9fa;
+  }
+  @media (max-width: 600px) {
+    header { padding: 20px 15px; }
+    header h1 { font-size: 1.35rem; }
+    .quiz-section { padding: 12px 15px; }
+    .menu-btn { padding: 7px 11px; font-size: 0.82rem; }
+    .question { padding: 13px 15px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>ĐỀ CƯƠNG TRẮC NGHIỆM<br>GIÁO DỤC CÔNG DÂN 6</h1>
+    <p>Bộ sách Kết nối tri thức với cuộc sống – Nhà xuất bản Giáo dục Việt Nam</p>
+  </header>
+
+  <div class="info-box">
+    <strong>Hướng dẫn:</strong> Chọn bài học bằng các nút bên dưới. Khi chọn đáp án, <strong>đáp án đúng sẽ hiện ngay dưới câu hỏi</strong>. Câu đúng tô xanh, câu sai tô đỏ. Có thể bấm “Xem kết quả” ở cuối để xem tổng điểm, hoặc “Làm lại” để reset.
+  </div>
+
+  <!-- ===== MENU NÚT BẤM ===== -->
+  <div class="menu-bar">
+    <div class="menu-title">📚 Chọn bài học:</div>
+    <div class="menu-buttons">
+      <button class="menu-btn active" onclick="showLesson('all', this)">Tất cả (100 câu)</button>
+      <button class="menu-btn" onclick="showLesson('bai1', this)">Bài 1 – Truyền thống</button>
+      <button class="menu-btn" onclick="showLesson('bai2', this)">Bài 2 – Yêu thương</button>
+      <button class="menu-btn" onclick="showLesson('bai3', this)">Bài 3 – Siêng năng</button>
+      <button class="menu-btn" onclick="showLesson('bai4', this)">Bài 4 – Tôn trọng sự thật</button>
+      <button class="menu-btn" onclick="showLesson('bai5', this)">Bài 5 – Tự lập</button>
+      <button class="menu-btn" onclick="showLesson('bai6', this)">Bài 6 – Tự nhận thức</button>
+      <button class="menu-btn" onclick="showLesson('bai7', this)">Bài 7 – Ứng phó</button>
+      <button class="menu-btn" onclick="showLesson('tonghop', this)">Bài 8–12 + Tổng hợp</button>
+    </div>
+  </div>
+
+  <div class="quiz-section" id="quiz">
+
+    <!-- ========== BÀI 1 ========== -->
+    <div class="lesson-block active" id="bai1">
+      <div class="lesson-title">Bài 1: Tự hào về truyền thống gia đình, dòng họ</div>
+
+      <div class="question" data-correct="B">
+        <div class="q-number">Câu 1</div>
+        <div class="q-text">Dòng họ Đặng ở Sơn La có truyền thống gì nổi bật?</div>
+        <div class="options">
+          <label><input type="radio" name="q1" value="A"> A. Yêu nước</label>
+          <label><input type="radio" name="q1" value="B"> B. Hiếu học</label>
+          <label><input type="radio" name="q1" value="C"> C. Làm nông nghiệp</label>
+          <label><input type="radio" name="q1" value="D"> D. Kinh doanh</label>
+        </div>
+        <div class="answer-key"><strong>Đáp án: B</strong> – Dòng họ Đặng ở Sơn La có truyền thống hiếu học qua nhiều thế hệ.</div>
+      </div>
+
+      <div class="question" data-correct="A">
+        <div class="q-number">Câu 2</div>
+        <div class="q-text">Việc tự hào về truyền thống gia đình, dòng họ giúp ích gì cho Dung?</div>
+        <div class="options">
+          <label><input type="radio" name="q2" value="A"> A. Có động lực để tiếp tục học tập tốt dù ở xa nhà</label>
+          <label><input type="radio" name="q2" value="B"> B. Được nhận học bổng</label>
+          <label><input type="radio" name="q2" value="C"> C. Được về nhà sớm</label>
+          <label><input type="radio" name="q2" value="D"> D. Không phải làm việc nhà</label>
+        </div>
+        <div class="answer-key"><strong>Đáp án: A</strong> – Nhớ đến tinh thần lao động chăm chỉ của ông ngoại và bố mẹ, Dung có động lực học tập.</div>
+      </div>
+
+      <div class="question" data-correct="C">
+        <div class="q-number">Câu 3</div>
+        <div class="q-text">Truyền thống gia đình, dòng họ có ý nghĩa như thế nào?</div>
+        <div class="options">
+          <label><input type="radio" name="q3" value="A"> A. Chỉ có ý nghĩa với người giàu</label>
+          <label><input type="radio" name="q3" value="B"> B. Không cần thiết trong xã hội hiện đại</label>
+          <label><input type="radio" name="q3" value="C"> C. Giúp ta có thêm kinh nghiệm, sức mạnh và góp phần làm phong phú bản sắc dân tộc</label>
+          <label><input type="radio" name="q3" value="D"> D. Chỉ để khoe khoang với người khác</label>
+        </div>
+        <div class="answer-key"><strong>Đáp án: C</strong> – Hiểu biết và tự hào về truyền thống giúp có thêm kinh nghiệm, sức mạnh và làm phong phú truyền thống dân tộc.</div>
+      </div>
+
+      <div class="question" data-correct="B">
+        <div class="q-number">Câu 4</div>
+        <div class="q-text">Ý kiến nào sau đây là SAI?</div>
+        <div class="options">
+          <label><input type="radio" name="q4" value="A"> A. Lao động cần cù, chăm chỉ là một nét đẹp của truyền thống</label>
+          <label><input type="radio" name="q4" value="B"> B. Chỉ những gia đình, dòng họ giàu mới có truyền thống đáng tự hào</label>
+          <label><input type="radio" name="q4" value="C"> C. Giữ gìn truyền thống tốt đẹp thể hiện lòng trân trọng ông bà, tổ tiên</label>
+          <label><input type="radio" name="q4" value="D"> D. Chúng ta cần tìm hiểu để tự hào về truyền thống của mình</label>
+        </div>
+        <div class="answer-key"><strong>Đáp án: B</strong> – Mọi gia đình, dòng họ đều có thể có truyền thống tốt đẹp đáng tự hào.</div>
+      </div>
+
+      <div class="question" data-correct="A">
+        <div class="q-number">Câu 5</div>
+        <div class="q-text">Để phát huy truyền thống hiếu học của dòng họ, Bình cần làm gì khi kết quả học tập chưa cao?</div>
+        <div class="options">
+          <label><input type="radio" name="q5" value="A"> A. Cố gắng học tập chăm chỉ hơn để đạt thành tích tốt</label>
+          <label><input type="radio" name="q5" value="B"> B. Bỏ cuộc và không quan tâm đến phần thưởng</label>
+          <label><input type="radio" name="q5" value="C"> C. Đổ lỗi cho hoàn cảnh</label>
+          <label><input type="radio" name="q5" value="D"> D. Yêu cầu dòng họ bỏ quy định trao thưởng</label>
+        </div>
+        <div class="answer-key"><strong>Đáp án: A</strong> – Bình cần nỗ lực học tập để phát huy truyền thống hiếu học.</div>
+      </div>
+
+      <div class="question" data-correct="C">
+        <div class="q-number">Câu 6</div>
+        <div class="q-text">Trong tình huống của Hải về nghề truyền thống làm đồ chơi Trung thu, em nên phản ứng như thế nào?</div>
+        <div class="options">
+          <label><input type="radio" name="q6" value="A"> A. Đồng ý bỏ nghề ngay</label>
+          <label><input type="radio" name="q6" value="B"> B. Không quan tâm</label>
+          <label><input type="radio" name="q6" value="C"> C. Giải thích về giá trị của nghề truyền thống và mong muốn tiếp nối</label>
+          <label><input type="radio" name="q6" value="D"> D. Cãi nhau với người khuyên</label>
+        </div>
+        <div class="answer-key"><strong>Đáp án: C</strong> – Nên giải thích về giá trị nghề truyền thống và mong muốn giữ gìn, phát huy.</div>
+      </div>
+
+      <div class="question" data-correct="B">
+        <div class="q-number">Câu 7</div>
+        <div class="q-text">Theo Tuấn, tiếp nối truyền thống yêu nước của gia đình có thể bằng cách nào?</div>
+        <div class="options">
+          <label><input type="radio" name="q7" value="A"> A. Chỉ bằng cách vào quân đội như bố</label>
+          <label><input type="radio" name="q7" value="B"> B. Làm công việc nào có đóng góp cho đất nước cũng được</label>
+          <label><input type="radio" name="q7" value="C"> C. Chỉ cần tự hào mà không cần hành động</label>
+          <label><input type="radio" name="q7" value="D"> D. Bỏ hết các nghề khác</label>
+        </div>
+        <div class="answer-key"><strong>Đáp án: B</strong> – Tuấn cho rằng làm công việc gì có đóng góp cho đất nước cũng là tiếp nối truyền thống.</div>
+      </div>
+
+      <div class="question" data-correct="A">
+        <div class="q-number">Câu 8</div>
+        <div class="q-text">Một trong những cách giữ gìn, phát huy truyền thống gia đình là:</div>
+        <div class="options">
+          <label><input type="radio" name="q8" value="A"> A. Tìm hiểu, tự hào và có việc làm phù hợp với khả năng</label>
+          <label><input type="radio" name="q8" value="B"> B. Chỉ kể chuyện cho người khác nghe</label>
+          <label><input type="radio" name="q8" value="C"> C. Không cần làm gì cả</label>
+          <label><input type="radio" name="q8" value="D"> D. So sánh với dòng họ khác để hơn thua</label>
+        </div>
+        <div class="answer-key"><strong>Đáp án: A</strong> – Cần tìm hiểu để tự hào và có những việc làm phù hợp để phát huy.</div>
+      </div>
+    </div>
+
+    <!-- ========== BÀI 2 ========== -->
+    <div class="lesson-block active" id="bai2">
+      <div class="lesson-title">Bài 2: Yêu thương con người</div>
+
+      <div class="question" data-correct="B">
+        <div class="q-number">Câu 9</div>
+        <div class="q-text">Yêu thương con người là gì?</div>
+        <div class="options">
+          <label><input type="radio" name="q9" value="A"> A. Chỉ quan tâm đến người thân trong gia đình</label>
+          <label><input type="radio" name="q9" value="B"> B. Sự quan tâm, giúp đỡ, làm điều tốt đẹp cho người khác, nhất là người gặp khó khăn</label>
+          <label><input type="radio" name="q9" value="C"> C. Cho tiền người nghèo để được khen</label>
+          <label><input type="radio" name="q9" value="D"> D. Chỉ giúp đỡ khi được nhờ</label>
+        </div>
+        <div class="answer-key"><strong>Đáp án: B</strong> – Yêu thương con người là quan tâm, giúp đỡ, làm điều tốt đẹp cho người khác, đặc biệt người gặp khó khăn, hoạn nạn.</div>
+      </div>
+
+      <div class="question" data-correct="A">
+        <div class="q-number">Câu 10</div>
+        <div class="q-text">Ước nguyện của bé Nguyễn Hải An là gì?</div>
+        <div class="options">
+          <label><input type="radio" name="q10" value="A"> A. Hiến tặng giác mạc để cứu người khác</label>
+          <label><input type="radio" name="q10" value="B"> B. Được chữa khỏi bệnh</label>
+          <label><input type="radio" name="q10" value="C"> C. Được đi du lịch</label>
+          <label><input type="radio" name="q10" value="D"> D. Được chơi với bạn bè</label>
+        </div>
+        <div class="answer-key"><strong>Đáp án: A</strong> – Bé Hải An mong muốn hiến tặng giác mạc để giúp người khác.</div>
+      </div>
+
+      <div class="question" data-correct="C">
+        <div class="q-number">Câu 11</div>
+        <div class="q-text">Biểu hiện của tình yêu thương con người KHÔNG bao gồm:</div>
+        <div class="options">
+          <label><input type="radio" name="q11" value="A"> A. Đồng cảm, chia sẻ, sẵn sàng giúp đỡ</label>
+          <label><input type="radio" name="q11" value="B"> B. Tham gia hoạt động nhân đạo, từ thiện</label>
+          <label><input type="radio" name="q11" value="C"> C. Chỉ giúp đỡ khi có lợi cho bản thân</label>
+          <label><input type="radio" name="q11" value="D"> D. Biết tha thứ cho lỗi lầm khi người khác sửa chữa</label>
+        </div>
+        <div class="answer-key"><strong>Đáp án: C</strong> – Yêu thương con người là vô tư, không vì lợi ích cá nhân.</div>
+      </div>
+
+      <div class="question" data-correct="B">
+        <div class="q-number">Câu 12</div>
+        <div class="q-text">Tình yêu thương con người có giá trị gì?</div>
+        <div class="options">
+          <label><input type="radio" name="q12" value="A"> A. Chỉ mang lại lợi ích vật chất</label>
+          <label><input type="radio" name="q12" value="B"> B. Mang lại niềm vui, sức mạnh vượt khó, gắn kết cộng đồng và là truyền thống quý báu của dân tộc</label>
+          <label><input type="radio" name="q12" value="C"> C. Không có giá trị gì đặc biệt</label>
+          <label><input type="radio" name="q12" value="D"> D. Chỉ tốt cho người nhận</label>
+        </div>
+        <div class="answer-key"><strong>Đáp án: B</strong> – Tình yêu thương mang lại niềm vui, sức mạnh, gắn kết và là truyền thống cần giữ gìn.</div>
+      </div>
+
+      <div class="question" data-correct="A">
+        <div class="q-number">Câu 13</div>
+        <div class="q-text">Trong các hành vi sau, hành vi nào thể hiện yêu thương con người?</div>
+        <div class="options">
+          <label><input type="radio" name="q13" value="A"> A. Mai đến trò chuyện và cùng chơi với bạn khuyết tật Lan</label>
+          <label><input type="radio" name="q13" value="B"> B. Hà và em trai mải chơi không giúp bố mẹ khi mẹ ốm</label>
+          <label><input type="radio" name="q13" value="C"> C. Từ chối tham gia quyên góp giúp bạn khó khăn</label>
+          <label><input type="radio" name="q13" value="D"> D. Cười chê bạn nghèo</label>
+        </div>
+        <div class="answer-key"><strong>Đáp án: A</strong> – Mai chủ động quan tâm, chia sẻ với bạn khuyết tật là biểu hiện yêu thương.</div>
+      </div>
+
+      <div class="question" data-correct="C">
+        <div class="q-number">Câu 14</div>
+        <div class="q-text">Khi bố mẹ cho tiền ủng hộ người khó khăn nhưng bạn rủ dùng tiền đó chơi điện tử, em nên:</div>
+        <div class="options">
+          <label><input type="radio" name="q14" value="A"> A. Đồng ý chơi điện tử</label>
+          <label><input type="radio" name="q14" value="B"> B. Chia đôi số tiền</label>
+          <label><input type="radio" name="q14" value="C"> C. Từ chối và giải thích lý do dùng tiền đúng mục đích</label>
+          <label><input type="radio" name="q14" value="D"> D. Giấu tiền và nói đã ủng hộ</label>
+        </div>
+        <div class="answer-key"><strong>Đáp án: C</strong> – Cần giữ lời hứa và dùng tiền đúng mục đích nhân ái.</div>
+      </div>
+
+      <div class="question" data-correct="B">
+        <div class="q-number">Câu 15</div>
+        <div class="q-text">Chương trình “Cặp lá yêu thương” hỗ trợ đối tượng nào?</div>
+        <div class="options">
+          <label><input type="radio" name="q15" value="A"> A. Người già neo đơn</label>
+          <label><input type="radio" name="q15" value="B"> B. Học sinh có hoàn cảnh khó khăn để tiếp tục đến trường</label>
+          <label><input type="radio" name="q15" value="C"> C. Trẻ em khuyết tật</label>
+          <label><input type="radio" name="q15" value="D"> D. Người bị thiên tai</label>
+        </div>
+        <div class="answer-key"><strong>Đáp án: B</strong> – Chương trình hỗ trợ học sinh hoàn cảnh khó khăn vươn lên trong học tập.</div>
+      </div>
+
+      <div class="question" data-correct="A">
+        <div class="q-number">Câu 16</div>
+        <div class="q-text">Người biết yêu thương con người sẽ được mọi người:</div>
+        <div class="options">
+          <label><input type="radio" name="q16" value="A"> A. Yêu quý và kính trọng</label>
+          <label><input type="radio" name="q16" value="B"> B. Xa lánh</label>
+          <label><input type="radio" name="q16" value="C"> C. Đố kỵ</label>
+          <label><input type="radio" name="q16" value="D"> D. Không quan tâm</label>
+        </div>
+        <div class="answer-key"><strong>Đáp án: A</strong> – Người biết yêu thương sẽ được mọi người yêu quý và kính trọng.</div>
+      </div>
+    </div>
+
+    <!-- ========== BÀI 3 ========== -->
+    <div class="lesson-block active" id="bai3">
+      <div class="lesson-title">Bài 3: Siêng năng, kiên trì</div>
+
+      <div class="question" data-correct="B">
+        <div class="q-number">Câu 17</div>
+        <div class="q-text">Siêng năng là gì?</div>
+        <div class="options">
+          <label><input type="radio" name="q17" value="A"> A. Làm việc khi thích thì làm</label>
+          <label><input type="radio" name="q17" value="B"> B. Đức tính cần cù, tự giác, miệt mài, làm việc thường xuyên, đều đặn</label>
+          <label><input type="radio" name="q17" value="C"> C. Chỉ làm việc khi có người giám sát</label>
+          <label><input type="radio" name="q17" value="D"> D. Làm việc nhanh nhưng không bền</label>
+        </div>
+        <div class="answer-key"><strong>Đáp án: B</strong> – Siêng năng là cần cù, tự giác, miệt mài, làm việc thường xuyên, đều đặn.</div>
+      </div>
+
+      <div class="question" data-correct="A">
+        <div class="q-number">Câu 18</div>
+        <div class="q-text">Kiên trì là gì?</div>
+        <div class="options">
+          <label><input type="radio" name="q18" value="A"> A. Quyết tâm làm đến cùng dù gặp khó khăn, gian khổ</label>
+          <label><input type="radio" name="q18" value="B"> B. Bỏ cuộc khi gặp khó</label>
+          <label><input type="radio" name="q18" value="C"> C. Chỉ làm những việc dễ</label>
+          <label><input type="radio" name="q18" value="D"> D. Làm việc theo cảm xúc</label>
+        </div>
+        <div class="answer-key"><strong>Đáp án: A</strong> – Kiên trì là quyết tâm làm đến cùng dù gặp khó khăn.</div>
+      </div>
+
+      <div class="question" data-correct="C">
+        <div class="q-number">Câu 19</div>
+        <div class="q-text">Mạc Đĩnh Chi đã nỗ lực như thế nào để thi đỗ Trạng nguyên?</div>
+        <div class="options">
+          <label><input type="radio" name="q19" value="A"> A. Được gia đình hỗ trợ đầy đủ điều kiện</label>
+          <label><input type="radio" name="q19" value="B"> B. Chỉ học khi rảnh rỗi</label>
+          <label><input type="radio" name="q19" value="C"> C. Nhặt củi ban ngày, bắt đom đóm làm đèn, dùng lá tập viết ban đêm</label>
+          <label><input type="radio" name="q19" value="D"> D. Nhờ bạn bè giúp đỡ hết bài</label>
+        </div>
+        <div class="answer-key"><strong>Đáp án: C</strong> – Ông vượt khó bằng cách tự học trong điều kiện nghèo khó cực kỳ.</div>
+      </div>
+
+      <div class="question" data-correct="B">
+        <div class="q-number">Câu 20</div>
+        <div class="q-text">Siêng năng, kiên trì giúp con người:</div>
+        <div class="options">
+          <label><input type="radio" name="q20" value="A"> A. Chỉ thành công trong học tập</label>
+          <label><input type="radio" name="q20" value="B"> B. Thành công trong công việc và cuộc sống, được tin tưởng yêu quý</label>
+          <label><input type="radio" name="q20" value="C"> C. Không cần thiết trong thời đại công nghệ</label>
+          <label><input type="radio" name="q20" value="D"> D. Chỉ tốt cho người lớn</label>
+        </div>
+        <div class="answer-key"><strong>Đáp án: B</strong> – Siêng năng kiên trì giúp thành công và được mọi người tin tưởng, yêu quý.</div>
+      </div>
+
+      <div class="question" data-correct="A">
+        <div class="q-number">Câu 21</div>
+        <div class="q-text">Hoa đã cải thiện tiếng Anh bằng cách nào?</div>
+        <div class="options">
+          <label><input type="radio" name="q21" value="A"> A. Mỗi ngày dành ít nhất 30 phút học và mạnh dạn giao tiếp</label>
+          <label><input type="radio" name="q21" value="B"> B. Chỉ học khi có kiểm tra</label>
+          <label><input type="radio" name="q21" value="C"> C. Nhờ bạn làm hộ bài</label>
+          <label><input type="radio" name="q21" value="D"> D. Bỏ môn tiếng Anh</label>
+        </div>
+        <div class="answer-key"><strong>Đáp án: A</strong> – Hoa lập kế hoạch học đều đặn và thực hành giao tiếp.</div>
+      </div>
+
+      <div class="question" data-correct="C">
+        <div class="q-number">Câu 22</div>
+        <div class="q-text">Hành vi nào thể hiện thiếu siêng năng, kiên trì?</div>
+        <div class="options">
+          <label><input type="radio" name="q22" value="A"> A. Quyết tâm làm xong bài tập dù đã khuya</label>
+          <label><input type="radio" name="q22" value="B"> B. Hằng ngày tập thể dục dù trời mưa</label>
+          <label><input type="radio" name="q22" value="C"> C. Chơi điện tử nhiều khiến kết quả học tập kém</label>
+          <label><input type="radio" name="q22" value="D"> D. Tự đọc sách khi chăn trâu</label>
+        </div>
+        <div class="answer-key"><strong>Đáp án: C</strong> – Chơi điện tử nhiều bỏ bê học tập là biểu hiện lười biếng.</div>
+      </div>
+
+      <div class="question" data-correct="B">
+        <div class="q-number">Câu 23</div>
+        <div class="q-text">Khi Hân lo lắng vì vốn từ vựng tiếng Anh hạn chế mà muốn dự thi hùng biện, em nên khuyên Hân:</div>
+        <div class="options">
+          <label><input type="radio" name="q23" value="A"> A. Không nên dự thi vì sẽ thua</label>
+          <label><input type="radio" name="q23" value="B"> B. Nên dự thi và chuẩn bị kỹ bằng cách luyện tập chăm chỉ</label>
+          <label><input type="radio" name="q23" value="C"> C. Chỉ dự thi nếu chắc chắn thắng</label>
+          <label><input type="radio" name="q23" value="D"> D. Nhờ bạn khác thi hộ</label>
+        </div>
+        <div class="answer-key"><strong>Đáp án: B</strong> – Nên khuyến khích tham gia và nỗ lực chuẩn bị.</div>
+      </div>
+
+      <div class="question" data-correct="A">
+        <div class="q-number">Câu 24</div>
+        <div class="q-text">Hoà thường bỏ qua bài toán khó vì ngại suy nghĩ. Việc này thể hiện thiếu đức tính gì?</div>
+        <div class="options">
+          <label><input type="radio" name="q24" value="A"> A. Siêng năng, kiên trì</label>
+          <label><input type="radio" name="q24" value="B"> B. Yêu thương</label>
+          <label><input type="radio" name="q24" value="C"> C. Tôn trọng sự thật</label>
+          <label><input type="radio" name="q24" value="D"> D. Tự lập</label>
+        </div>
+        <div class="answer-key"><strong>Đáp án: A</strong> – Bỏ qua bài khó vì ngại suy nghĩ là thiếu siêng năng, kiên trì.</div>
+      </div>
+    </div>
+
+    <!-- ========== BÀI 4 ========== -->
+    <div class="lesson-block active" id="bai4">
+      <div class="lesson-title">Bài 4: Tôn trọng sự thật</div>
+
+      <div class="question" data-correct="B">
+        <div class="q-number">Câu 25</div>
+        <div class="q-text">Tôn trọng sự thật là gì?</div>
+        <div class="options">
+          <label><input type="radio" name="q25" value="A"> A. Nói những gì người khác muốn nghe</label>
+          <label><input type="radio" name="q25" value="B"> B. Suy nghĩ, nói và làm theo đúng sự thật</label>
+          <label><input type="radio" name="q25" value="C"> C. Che giấu sự thật để tránh rắc rối</label>
+          <label><input type="radio" name="q25" value="D"> D. Chỉ nói thật với người thân</label>
+        </div>
+        <div class="answer-key"><strong>Đáp án: B</strong> – Tôn trọng sự thật là suy nghĩ, nói và làm theo đúng sự thật.</div>
+      </div>
+
+      <div class="question" data-correct="A">
+        <div class="q-number">Câu 26</div>
+        <div class="q-text">Nhà bác học Ga-li-lê đã tôn trọng sự thật như thế nào?</div>
+        <div class="options">
+          <label><input type="radio" name="q26" value="A"> A. Dù bị buộc phải tuyên bố sai nhưng vẫn khẳng định “Dù sao Trái Đất vẫn quay!”</label>
+          <label><input type="radio" name="q26" value="B"> B. Ngay lập tức từ bỏ quan điểm của mình</label>
+          <label><input type="radio" name="q26" value="C"> C. Không nghiên cứu nữa</label>
+          <label><input type="radio" name="q26" value="D"> D. Chỉ nói sự thật khi an toàn</label>
+        </div>
+        <div class="answer-key"><strong>Đáp án: A</strong> – Ga-li-lê kiên trì bảo vệ sự thật khoa học dù bị ép buộc.</div>
+      </div>
+
+      <div class="question" data-correct="C">
+        <div class="q-number">Câu 27</div>
+        <div class="q-text">Tôn trọng sự thật có ý nghĩa gì?</div>
+        <div class="options">
+          <label><input type="radio" name="q27" value="A"> A. Khiến con người bị thiệt thòi mãi mãi</label>
+          <label><input type="radio" name="q27" value="B"> B. Không có ý nghĩa đặc biệt</label>
+          <label><input type="radio" name="q27" value="C"> C. Bảo vệ điều đúng đắn, tránh oan sai, giúp tin tưởng lẫn nhau và tâm hồn thanh thản</label>
+          <label><input type="radio" name="q27" value="D"> D. Chỉ tốt cho nhà khoa học</label>
+        </div>
+        <div class="answer-key"><strong>Đáp án: C</strong> – Tôn trọng sự thật bảo vệ giá trị đúng đắn, gắn kết và mang lại bình an.</div>
+      </div>
+
+      <div class="question" data-correct="B">
+        <div class="q-number">Câu 28</div>
+        <div class="q-text">Khi thấy tên trộm móc túi trên xe buýt, Vũ đã làm gì đúng?</div>
+        <div class="options">
+          <label><input type="radio" name="q28" value="A"> A. Im lặng không quan tâm</label>
+          <label><input type="radio" name="q28" value="B"> B. Báo cho chú phụ xe một cách kín đáo</label>
+          <label><input type="radio" name="q28" value="C"> C. Hô to khiến tên trộm chạy thoát</label>
+          <label><input type="radio" name="q28" value="D"> D. Tự đuổi bắt tên trộm</label>
+        </div>
+        <div class="answer-key"><strong>Đáp án: B</strong> – Vũ báo cáo kín đáo, an toàn và hiệu quả.</div>
+      </div>
+
+      <div class="question" data-correct="A">
+        <div class="q-number">Câu 29</div>
+        <div class="q-text">Trong tình huống cửa kính lớp bị vỡ, Dũng đã xử lý đúng khi:</div>
+        <div class="options">
+          <label><input type="radio" name="q29" value="A"> A. Nhắc Nam nhận lỗi và nói với thầy sẽ có bạn nhận lỗi sau giờ học</label>
+          <label><input type="radio" name="q29" value="B"> B. Im lặng như cả lớp</label>
+          <label><input type="radio" name="q29" value="C"> C. Đổ tội cho người khác</label>
+          <label><input type="radio" name="q29" value="D"> D. Nói dối để bảo vệ bạn</label>
+        </div>
+        <div class="answer-key"><strong>Đáp án: A</strong> – Dũng khuyến khích bạn nhận lỗi và xử lý trung thực, tế nhị.</div>
+      </div>
+
+      <div class="question" data-correct="C">
+        <div class="q-number">Câu 30</div>
+        <div class="q-text">Cách nói của mẹ Dung khi từ chối bánh giò thể hiện:</div>
+        <div class="options">
+          <label><input type="radio" name="q30" value="A"> A. Nói dối hoàn toàn</label>
+          <label><input type="radio" name="q30" value="B"> B. Thô lỗ</label>
+          <label><input type="radio" name="q30" value="C"> C. Tôn trọng sự thật một cách khéo léo, tinh tế</label>
+          <label><input type="radio" name="q30" value="D"> D. Không quan tâm đến người khác</label>
+        </div>
+        <div class="answer-key"><strong>Đáp án: C</strong> – Mẹ Dung từ chối khéo léo mà vẫn trung thực.</div>
+      </div>
+
+      <div class="question" data-correct="B">
+        <div class="q-number">Câu 31</div>
+        <div class="q-text">Hoa là lớp trưởng thẳng thắn ghi khuyết điểm của bạn. Em nhận xét thế nào?</div>
+        <div class="options">
+          <label><input type="radio" name="q31" value="A"> A. Hoa sai vì làm mất lòng bạn</label>
+          <label><input type="radio" name="q31" value="B"> B. Hoa đúng vì tôn trọng sự thật và giúp bạn tiến bộ, nhưng cần kết hợp với cách góp ý nhẹ nhàng</label>
+          <label><input type="radio" name="q31" value="C"> C. Hoa nên bỏ qua mọi lỗi của bạn</label>
+          <label><input type="radio" name="q31" value="D"> D. Hoa chỉ nên báo cáo khi được hỏi</label>
+        </div>
+        <div class="answer-key"><strong>Đáp án: B</strong> – Thẳng thắn là đúng nhưng cần khéo léo, nhân ái.</div>
+      </div>
+
+      <div class="question" data-correct="A">
+        <div class="q-number">Câu 32</div>
+        <div class="q-text">Câu ca dao “Những người tính nết thật thà / Đi đâu cũng được người ta tin dùng” nói lên điều gì?</div>
+        <div class="options">
+          <label><input type="radio" name="q32" value="A"> A. Người trung thực được tin tưởng và trọng dụng</label>
+          <label><input type="radio" name="q32" value="B"> B. Người thật thà thường bị thiệt</label>
+          <label><input type="radio" name="q32" value="C"> C. Không cần thật thà cũng được</label>
+          <label><input type="radio" name="q32" value="D"> D. Chỉ người giàu mới thật thà</label>
+        </div>
+        <div class="answer-key"><strong>Đáp án: A</strong> – Trung thực mang lại sự tin tưởng từ mọi người.</div>
+      </div>
+    </div>
+
+    <!-- ========== BÀI 5 ========== -->
+    <div class="lesson-block active" id="bai5">
+      <div class="lesson-title">Bài 5: Tự lập</div>
+
+      <div class="question" data-correct="B">
+        <div class="q-number">Câu 33</div>
+        <div class="q-text">Tự lập là gì?</div>
+        <div class="options">
+          <label><input type="radio" name="q33" value="A"> A. Dựa dẫm vào người khác khi cần</label>
+          <label><input type="radio" name="q33" value="B"> B. Tự làm lấy các công việc của mình trong cuộc sống</label>
+          <label><input type="radio" name="q33" value="C"> C. Chỉ làm những việc mình thích</label>
+          <label><input type="radio" name="q33" value="D"> D. Không cần sự giúp đỡ của ai cả</label>
+        </div>
+        <div class="answer-key"><strong>Đáp án: B</strong> – Tự lập là tự làm lấy các công việc của mình.</div>
+      </div>
+
+      <div class="question" data-correct="A">
+        <div class="q-number">Câu 34</div>
+        <div class="q-text">Biểu hiện của tính tự lập bao gồm:</div>
+        <div class="options">
+          <label><input type="radio" name="q34" value="A"> A. Tự tin, bản lĩnh, dám đương đầu khó khăn, không ỷ lại</label>
+          <label><input type="radio" name="q34" value="B"> B. Luôn nhờ người khác giúp đỡ</label>
+          <label><input type="radio" name="q34" value="C"> C. Chỉ làm việc khi có người nhắc</label>
+          <label><input type="radio" name="q34" value="D"> D. Phụ thuộc vào bố mẹ trong mọi việc</label>
+        </div>
+        <div class="answer-key"><strong>Đáp án: A</strong> – Tự lập thể hiện ở sự tự tin, bản lĩnh, nỗ lực và không dựa dẫm.</div>
+      </div>
+
+      <div class="question" data-correct="C">
+        <div class="q-number">Câu 35</div>
+        <div class="q-text">Từ câu chuyện “Hai bàn tay”, Bác Hồ đã thể hiện tính tự lập như thế nào?</div>
+        <div class="options">
+          <label><input type="radio" name="q35" value="A"> A. Chờ có đủ tiền mới đi</label>
+          <label><input type="radio" name="q35" value="B"> B. Nhờ bạn bè hỗ trợ toàn bộ</label>
+          <label><input type="radio" name="q35" value="C"> C. Quyết tâm ra đi với hai bàn tay trắng, sẵn sàng làm bất cứ việc gì để sống và đi</label>
+          <label><input type="radio" name="q35" value="D"> D. Ở nhà chờ thời cơ</label>
+        </div>
+        <div class="answer-key"><strong>Đáp án: C</strong> – Bác Hồ tự tin vào hai bàn tay lao động của mình.</div>
+      </div>
+
+      <div class="question" data-correct="B">
+        <div class="q-number">Câu 36</div>
+        <div class="q-text">Hải trong gia đình khá giả vẫn tự giác dọn phòng, phụ giúp việc nhà. Điều này thể hiện:</div>
+        <div class="options">
+          <label><input type="radio" name="q36" value="A"> A. Gia đình không có người giúp việc</label>
+          <label><input type="radio" name="q36" value="B"> B. Tính tự lập, không ỷ lại dù có điều kiện</label>
+          <label><input type="radio" name="q36" value="C"> C. Bị bắt buộc phải làm</label>
+          <label><input type="radio" name="q36" value="D"> D. Không thích chơi</label>
+        </div>
+        <div class="answer-key"><strong>Đáp án: B</strong> – Hải tự giác làm việc dù nhà có người giúp việc.</div>
+      </div>
+
+      <div class="question" data-correct="A">
+        <div class="q-number">Câu 37</div>
+        <div class="q-text">Người có tính tự lập thường:</div>
+        <div class="options">
+          <label><input type="radio" name="q37" value="A"> A. Thành công trong cuộc sống và được tôn trọng</label>
+          <label><input type="radio" name="q37" value="B"> B. Bị mọi người xa lánh</label>
+          <label><input type="radio" name="q37" value="C"> C. Không cần cố gắng</label>
+          <label><input type="radio" name="q37" value="D"> D. Chỉ thành công khi có may mắn</label>
+        </div>
+        <div class="answer-key"><strong>Đáp án: A</strong> – Tự lập giúp thành công và xứng đáng được tôn trọng.</div>
+      </div>
+
+      <div class="question" data-correct="C">
+        <div class="q-number">Câu 38</div>
+        <div class="q-text">Trong tình huống Hoa không biết nấu cơm vì luôn được mẹ làm giúp, nếu là Hoa em sẽ:</div>
+        <div class="options">
+          <label><input type="radio" name="q38" value="A"> A. Gọi điện bắt mẹ về nấu</label>
+          <label><input type="radio" name="q38" value="B"> B. Đói thì chịu</label>
+          <label><input type="radio" name="q38" value="C"> C. Tìm cách học hỏi, thử nấu những món đơn giản hoặc gọi hỗ trợ phù hợp</label>
+          <label><input type="radio" name="q38" value="D"> D. Đổ lỗi cho mẹ</label>
+        </div>
+        <div class="answer-key"><strong>Đáp án: C</strong> – Cần rèn luyện kỹ năng tự lập thay vì phụ thuộc.</div>
+      </div>
+
+      <div class="question" data-correct="B">
+        <div class="q-number">Câu 39</div>
+        <div class="q-text">An nói “Mình là con trai duy nhất… bố mẹ chăm sóc là đương nhiên”. Ý kiến này:</div>
+        <div class="options">
+          <label><input type="radio" name="q39" value="A"> A. Đúng hoàn toàn</label>
+          <label><input type="radio" name="q39" value="B"> B. Sai vì thể hiện sự ỷ lại, thiếu tự lập</label>
+          <label><input type="radio" name="q39" value="C"> C. Chỉ sai với con gái</label>
+          <label><input type="radio" name="q39" value="D"> D. Không liên quan đến tự lập</label>
+        </div>
+        <div class="answer-key"><strong>Đáp án: B</strong> – An đang ỷ lại vào bố mẹ, thiếu tính tự lập.</div>
+      </div>
+
+      <div class="question" data-correct="A">
+        <div class="q-number">Câu 40</div>
+        <div class="q-text">Để rèn luyện tính tự lập, học sinh cần:</div>
+        <div class="options">
+          <label><input type="radio" name="q40" value="A"> A. Tự thực hiện nhiệm vụ trong học tập, sinh hoạt hằng ngày, không dựa dẫm</label>
+          <label><input type="radio" name="q40" value="B"> B. Chỉ làm khi bố mẹ không có nhà</label>
+          <label><input type="radio" name="q40" value="C"> C. Nhờ bạn bè làm hộ mọi việc</label>
+          <label><input type="radio" name="q40" value="D"> D. Chờ đến khi lớn mới tự lập</label>
+        </div>
+        <div class="answer-key"><strong>Đáp án: A</strong> – Cần rèn luyện ngay trong học tập và sinh hoạt hằng ngày.</div>
+      </div>
+    </div>
+
+    <!-- ========== BÀI 6 ========== -->
+    <div class="lesson-block active" id="bai6">
+      <div class="lesson-title">Bài 6: Tự nhận thức bản thân</div>
+
+      <div class="question" data-correct="B">
+        <div class="q-number">Câu 41</div>
+        <div class="q-text">Tự nhận thức bản thân là gì?</div>
+        <div class="options">
+          <label><input type="radio" name="q41" value="A"> A. Chỉ biết điểm mạnh của mình</label>
+          <label><input type="radio" name="q41" value="B"> B. Biết nhìn nhận, đánh giá đúng về bản thân (khả năng, tính cách, điểm mạnh, điểm yếu…)</label>
+          <label><input type="radio" name="q41" value="C"> C. So sánh mình với người khác để giống họ</label>
+          <label><input type="radio" name="q41" value="D"> D. Chỉ nghe nhận xét của người khác</label>
+        </div>
+        <div class="answer-key"><strong>Đáp án: B</strong> – Tự nhận thức là nhìn nhận, đánh giá đúng về bản thân mình.</div>
+      </div>
+
+      <div class="question" data-correct="A">
+        <div class="q-number">Câu 42</div>
+        <div class="q-text">Trong câu chuyện “Con gà đại bàng”, đại bàng không bay được vì:</div>
+        <div class="options">
+          <label><input type="radio" name="q42" value="A"> A. Tin vào lời của đàn gà và không dám nhận thức đúng về bản thân</label>
+          <label><input type="radio" name="q42" value="B"> B. Không có cánh</label>
+          <label><input type="radio" name="q42" value="C"> C. Bị gà mẹ cấm bay</label>
+          <label><input type="radio" name="q42" value="D"> D. Không muốn bay</label>
+        </div>
+        <div class="answer-key"><strong>Đáp án: A</strong> – Đại bàng tin lời đàn gà và đánh mất nhận thức đúng về bản thân.</div>
+      </div>
+
+      <div class="question" data-correct="C">
+        <div class="q-number">Câu 43</div>
+        <div class="q-text">Tự nhận thức đúng về bản thân giúp em:</div>
+        <div class="options">
+          <label><input type="radio" name="q43" value="A"> A. Chỉ biết điểm yếu để tự ti</label>
+          <label><input type="radio" name="q43" value="B"> B. Không cần phát triển gì thêm</label>
+          <label><input type="radio" name="q43" value="C"> C. Phát huy điểm mạnh, khắc phục điểm yếu, đặt mục tiêu và ra quyết định phù hợp</label>
+          <label><input type="radio" name="q43" value="D"> D. Chỉ so sánh với người khác</label>
+        </div>
+        <div class="answer-key"><strong>Đáp án: C</strong> – Giúp nhận ra điểm mạnh để phát huy, điểm yếu để khắc phục và định hướng bản thân.</div>
+      </div>
+
+      <div class="question" data-correct="B">
+        <div class="q-number">Câu 44</div>
+        <div class="q-text">Hoa tự nhận thức bản thân bằng cách nào?</div>
+        <div class="options">
+          <label><input type="radio" name="q44" value="A"> A. Chỉ nghe lời khen</label>
+          <label><input type="radio" name="q44" value="B"> B. Ghi nhật ký, trao đổi với người thân/thầy cô/bạn bè và tham gia thử thách mới</label>
+          <label><input type="radio" name="q44" value="C"> C. Không quan tâm đến nhận xét của ai</label>
+          <label><input type="radio" name="q44" value="D"> D. Chỉ nhìn vào điểm số</label>
+        </div>
+        <div class="answer-key"><strong>Đáp án: B</strong> – Hoa dùng nhiều cách: nhật ký, lắng nghe, tham gia hoạt động.</div>
+      </div>
+
+      <div class="question" data-correct="A">
+        <div class="q-number">Câu 45</div>
+        <div class="q-text">Hành động của Bình (thay đổi mọi thứ để giống ca sĩ thần tượng) là:</div>
+        <div class="options">
+          <label><input type="radio" name="q45" value="A"> A. Sai vì mất đi bản sắc, không tự nhận thức đúng về bản thân</label>
+          <label><input type="radio" name="q45" value="B"> B. Đúng vì nên học theo người thành công</label>
+          <label><input type="radio" name="q45" value="C"> C. Không ảnh hưởng gì</label>
+          <label><input type="radio" name="q45" value="D"> D. Chỉ sai về trang phục</label>
+        </div>
+        <div class="answer-key"><strong>Đáp án: A</strong> – Cần giữ bản sắc và nhận thức đúng về chính mình.</div>
+      </div>
+
+      <div class="question" data-correct="C">
+        <div class="q-number">Câu 46</div>
+        <div class="q-text">Cách tự nhận thức bản thân đúng đắn bao gồm:</div>
+        <div class="options">
+          <label><input type="radio" name="q46" value="A"> A. Chỉ tự đánh giá một mình</label>
+          <label><input type="radio" name="q46" value="B"> B. Chỉ nghe người khác nói</label>
+          <label><input type="radio" name="q46" value="C"> C. Tự đánh giá kết hợp lắng nghe nhận xét và so sánh với thực tế hành vi của mình</label>
+          <label><input type="radio" name="q46" value="D"> D. Không cần quan tâm đến điểm yếu</label>
+        </div>
+        <div class="answer-key"><strong>Đáp án: C</strong> – Cần kết hợp tự đánh giá và lắng nghe người khác.</div>
+      </div>
+
+      <div class="question" data-correct="B">
+        <div class="q-number">Câu 47</div>
+        <div class="q-text">Loan tỏ ra khó chịu khi nhận góp ý từ bạn. Điều này cho thấy Loan:</div>
+        <div class="options">
+          <label><input type="radio" name="q47" value="A"> A. Biết tự nhận thức tốt</label>
+          <label><input type="radio" name="q47" value="B"> B. Chưa biết cách tự nhận thức bản thân</label>
+          <label><input type="radio" name="q47" value="C"> C. Đúng vì không ai được góp ý</label>
+          <label><input type="radio" name="q47" value="D"> D. Chỉ cần nghe lời thầy cô</label>
+        </div>
+        <div class="answer-key"><strong>Đáp án: B</strong> – Không lắng nghe góp ý là thiếu tự nhận thức.</div>
+      </div>
+
+      <div class="question" data-correct="A">
+        <div class="q-number">Câu 48</div>
+        <div class="q-text">Để khám phá bản thân, em nên:</div>
+        <div class="options">
+          <label><input type="radio" name="q48" value="A"> A. Tham gia hoạt động tập thể và ghi lại trải nghiệm, khả năng mới</label>
+          <label><input type="radio" name="q48" value="B"> B. Chỉ ở nhà một mình</label>
+          <label><input type="radio" name="q48" value="C"> C. Không thử bất cứ điều gì mới</label>
+          <label><input type="radio" name="q48" value="D"> D. Chỉ làm những việc đã biết</label>
+        </div>
+        <div class="answer-key"><strong>Đáp án: A</strong> – Tham gia hoạt động giúp khám phá khả năng mới của bản thân.</div>
+      </div>
+    </div>
+
+    <!-- ========== BÀI 7 ========== -->
+    <div class="lesson-block active" id="bai7">
+      <div class="lesson-title">Bài 7: Ứng phó với tình huống nguy hiểm</div>
+
+      <div class="question" data-correct="B">
+        <div class="q-number">Câu 49</div>
+        <div class="q-text">Lan mở cửa cho người lạ vào nhà dẫn đến bị mất trộm. Bài học rút ra là:</div>
+        <div class="options">
+          <label><input type="radio" name="q49" value="A"> A. Luôn mở cửa cho mọi người</label>
+          <label><input type="radio" name="q49" value="B"> B. Không mở cửa cho người lạ khi ở nhà một mình</label>
+          <label><input type="radio" name="q49" value="C"> C. Chỉ mở cửa khi có người quen giới thiệu</label>
+          <label><input type="radio" name="q49" value="D"> D. Không cần phòng bị gì cả</label>
+        </div>
+        <div class="answer-key"><strong>Đáp án: B</strong> – Không mở cửa cho người lạ khi ở nhà một mình.</div>
+      </div>
+
+      <div class="question" data-correct="A">
+        <div class="q-number">Câu 50</div>
+        <div class="q-text">Khi xảy ra cháy, Hải đã làm đúng khi:</div>
+        <div class="options">
+          <label><input type="radio" name="q50" value="A"> A. Dùng khăn ướt che mũi và thoát ra ngoài theo lối an toàn</label>
+          <label><input type="radio" name="q50" value="B"> B. Chạy vào đám cháy để cứu đồ</label>
+          <label><input type="radio" name="q50" value="C"> C. Ở lại trong phòng chờ cứu hộ</label>
+          <label><input type="radio" name="q50" value="D"> D. Hô to và không di chuyển</label>
+        </div>
+        <div class="answer-key"><strong>Đáp án: A</strong> – Che mũi bằng khăn ướt và thoát hiểm đúng cách.</div>
+      </div>
+
+      <div class="question" data-correct="C">
+        <div class="q-number">Câu 51</div>
+        <div class="q-text">Các hiện tượng thiên tai như mưa dông, lốc xoáy, sét có thể gây:</div>
+        <div class="options">
+          <label><input type="radio" name="q51" value="A"> A. Chỉ thiệt hại nhỏ</label>
+          <label><input type="radio" name="q51" value="B"> B. Không ảnh hưởng đến con người</label>
+          <label><input type="radio" name="q51" value="C"> C. Thiệt hại lớn về tài sản, hoa màu và tính mạng con người</label>
+          <label><input type="radio" name="q51" value="D"> D. Chỉ xảy ra ở miền núi</label>
+        </div>
+        <div class="answer-key"><strong>Đáp án: C</strong> – Thiên tai gây thiệt hại lớn về người và tài sản.</div>
+      </div>
+
+      <div class="question" data-correct="B">
+        <div class="q-number">Câu 52</div>
+        <div class="q-text">Lũ quét, lũ ống, sạt lở đất thường xảy ra ở đâu và khi nào?</div>
+        <div class="options">
+          <label><input type="radio" name="q52" value="A"> A. Đồng bằng vào mùa khô</label>
+          <label><input type="radio" name="q52" value="B"> B. Một số tỉnh miền núi vào mùa mưa</label>
+          <label><input type="radio" name="q52" value="C"> C. Thành phố lớn quanh năm</label>
+          <label><input type="radio" name="q52" value="D"> D. Chỉ ở nước ngoài</label>
+        </div>
+        <div class="answer-key"><strong>Đáp án: B</strong> – Thường xảy ra ở miền núi vào mùa mưa.</div>
+      </div>
+
+      <div class="question" data-correct="A">
+        <div class="q-number">Câu 53</div>
+        <div class="q-text">Khi gặp người lạ tiếp cận, cho quà và rủ về nhà chơi, em nên:</div>
+        <div class="options">
+          <label><input type="radio" name="q53" value="A"> A. Từ chối và báo ngay cho người lớn tin cậy</label>
+          <label><input type="radio" name="q53" value="B"> B. Đồng ý vì được cho quà</label>
+          <label><input type="radio" name="q53" value="C"> C. Đi theo xem sao</label>
+          <label><input type="radio" name="q53" value="D"> D. Giấu không nói với ai</label>
+        </div>
+        <div class="answer-key"><strong>Đáp án: A</strong> – Cần từ chối và báo người lớn để đảm bảo an toàn.</div>
+      </div>
+
+      <div class="question" data-correct="C">
+        <div class="q-number">Câu 54</div>
+        <div class="q-text">Mục tiêu của việc học cách ứng phó tình huống nguy hiểm là:</div>
+        <div class="options">
+          <label><input type="radio" name="q54" value="A"> A. Để sợ hãi mọi thứ</label>
+          <label><input type="radio" name="q54" value="B"> B. Để không cần sự giúp đỡ của ai</label>
+          <label><input type="radio" name="q54" value="C"> C. Để nhận biết nguy hiểm và thực hành cách ứng phó đảm bảo an toàn</label>
+          <label><input type="radio" name="q54" value="D"> D. Chỉ để làm bài kiểm tra</label>
+        </div>
+        <div class="answer-key"><strong>Đáp án: C</strong> – Giúp nhận biết và ứng phó an toàn với tình huống nguy hiểm.</div>
+      </div>
+    </div>
+
+    <!-- ========== BÀI 8-12 + TỔNG HỢP ========== -->
+    <div class="lesson-block active" id="tonghop">
+      <div class="lesson-title">Bài 8 – 12 & Câu hỏi tổng hợp</div>
+
+      <div class="question" data-correct="B">
+        <div class="q-number">Câu 55</div>
+        <div class="q-text">Tiết kiệm là đức tính quan trọng vì:</div>
+        <div class="options">
+          <label><input type="radio" name="q55" value="A"> A. Chỉ dành cho người nghèo</label>
+          <label><input type="radio" name="q55" value="B"> B. Giúp sử dụng hợp lý nguồn lực, tránh lãng phí và góp phần phát triển kinh tế</label>
+          <label><input type="radio" name="q55" value="C"> C. Không cần thiết khi đã giàu</label>
+          <label><input type="radio" name="q55" value="D"> D. Chỉ áp dụng với tiền bạc</label>
+        </div>
+        <div class="answer-key"><strong>Đáp án: B</strong> – Tiết kiệm giúp sử dụng hợp lý và tránh lãng phí.</div>
+      </div>
+
+      <div class="question" data-correct="A">
+        <div class="q-number">Câu 56</div>
+        <div class="q-text">Công dân nước Cộng hòa xã hội chủ nghĩa Việt Nam có quyền và nghĩa vụ cơ bản được quy định trong:</div>
+        <div class="options">
+          <label><input type="radio" name="q56" value="A"> A. Hiến pháp và pháp luật</label>
+          <label><input type="radio" name="q56" value="B"> B. Chỉ trong sách giáo khoa</label>
+          <label><input type="radio" name="q56" value="C"> C. Chỉ do nhà trường quy định</label>
+          <label><input type="radio" name="q56" value="D"> D. Không có quy định rõ ràng</label>
+        </div>
+        <div class="answer-key"><strong>Đáp án: A</strong> – Quyền và nghĩa vụ công dân được quy định trong Hiến pháp và pháp luật.</div>
+      </div>
+
+      <div class="question" data-correct="C">
+        <div class="q-number">Câu 57</div>
+        <div class="q-text">Quyền cơ bản của trẻ em bao gồm:</div>
+        <div class="options">
+          <label><input type="radio" name="q57" value="A"> A. Chỉ quyền được học tập</label>
+          <label><input type="radio" name="q57" value="B"> B. Chỉ quyền được vui chơi</label>
+          <label><input type="radio" name="q57" value="C"> C. Quyền được sống, phát triển, được bảo vệ, được tham gia và các quyền khác theo luật</label>
+          <label><input type="radio" name="q57" value="D"> D. Không có quyền gì đặc biệt</label>
+        </div>
+        <div class="answer-key"><strong>Đáp án: C</strong> – Trẻ em có nhiều quyền cơ bản được pháp luật bảo vệ.</div>
+      </div>
+
+      <div class="question" data-correct="B">
+        <div class="q-number">Câu 58</div>
+        <div class="q-text">Thực hiện quyền trẻ em nghĩa là:</div>
+        <div class="options">
+          <label><input type="radio" name="q58" value="A"> A. Chỉ nhà nước phải lo</label>
+          <label><input type="radio" name="q58" value="B"> B. Mọi người, gia đình, nhà trường, xã hội cùng có trách nhiệm bảo vệ và tạo điều kiện cho trẻ em hưởng quyền</label>
+          <label><input type="radio" name="q58" value="C"> C. Chỉ bố mẹ lo</label>
+          <label><input type="radio" name="q58" value="D"> D. Trẻ em tự lo lấy</label>
+        </div>
+        <div class="answer-key"><strong>Đáp án: B</strong> – Cần sự phối hợp của nhiều chủ thể để thực hiện quyền trẻ em.</div>
+      </div>
+
+      <div class="question" data-correct="A">
+        <div class="q-number">Câu 59</div>
+        <div class="q-text">Trong 12 bài học của sách GDCD 6, chủ đề nào thuộc về giáo dục pháp luật?</div>
+        <div class="options">
+          <label><input type="radio" name="q59" value="A"> A. Công dân nước CHXHCN Việt Nam, Quyền và nghĩa vụ cơ bản của công dân, Quyền trẻ em</label>
+          <label><input type="radio" name="q59" value="B"> B. Chỉ bài về tiết kiệm</label>
+          <label><input type="radio" name="q59" value="C"> C. Chỉ bài về yêu thương</label>
+          <label><input type="radio" name="q59" value="D"> D. Không có bài nào về pháp luật</label>
+        </div>
+        <div class="answer-key"><strong>Đáp án: A</strong> – Các bài 9, 10, 11, 12 thuộc lĩnh vực giáo dục pháp luật.</div>
+      </div>
+
+      <div class="question" data-correct="C">
+        <div class="q-number">Câu 60</div>
+        <div class="q-text">Mục tiêu chung của sách Giáo dục công dân 6 là:</div>
+        <div class="options">
+          <label><input type="radio" name="q60" value="A"> A. Chỉ học thuộc lý thuyết</label>
+          <label><input type="radio" name="q60" value="B"> B. Chỉ làm bài tập</label>
+          <label><input type="radio" name="q60" value="C"> C. Phát triển phẩm chất và năng lực; giúp học sinh có tri thức về đạo đức, kỹ năng sống, kinh tế, pháp luật</label>
+          <label><input type="radio" name="q60" value="D"> D. Chỉ chuẩn bị cho thi cử</label>
+        </div>
+        <div class="answer-key"><strong>Đáp án: C</strong> – Sách hướng tới phát triển phẩm chất và năng lực toàn diện.</div>
+      </div>
+
+      <div class="question" data-correct="B">
+        <div class="q-number">Câu 61</div>
+        <div class="q-text">Truyền thống “kính trên, nhường dưới”, “uống nước nhớ nguồn” thuộc về:</div>
+        <div class="options">
+          <label><input type="radio" name="q61" value="A"> A. Chỉ dòng họ giàu có</label>
+          <label><input type="radio" name="q61" value="B"> B. Nền nếp, gia phong tốt đẹp của nhiều gia đình Việt Nam</label>
+          <label><input type="radio" name="q61" value="C"> C. Chỉ người già mới cần</label>
+          <label><input type="radio" name="q61" value="D"> D. Không còn phù hợp</label>
+        </div>
+        <div class="answer-key"><strong>Đáp án: B</strong> – Đây là truyền thống tốt đẹp cần giữ gìn.</div>
+      </div>
+
+      <div class="question" data-correct="A">
+        <div class="q-number">Câu 62</div>
+        <div class="q-text">Việc An học đàn bầu từ bà và mẹ thể hiện:</div>
+        <div class="options">
+          <label><input type="radio" name="q62" value="A"> A. Giữ gìn và phát huy nghề truyền thống gia đình</label>
+          <label><input type="radio" name="q62" value="B"> B. Chỉ vì thích chơi</label>
+          <label><input type="radio" name="q62" value="C"> C. Không liên quan đến truyền thống</label>
+          <label><input type="radio" name="q62" value="D"> D. Bị bắt buộc</label>
+        </div>
+        <div class="answer-key"><strong>Đáp án: A</strong> – An tiếp nối và mong muốn giới thiệu nghề truyền thống.</div>
+      </div>
+
+      <div class="question" data-correct="C">
+        <div class="q-number">Câu 63</div>
+        <div class="q-text">Biểu hiện trái với yêu thương con người là:</div>
+        <div class="options">
+          <label><input type="radio" name="q63" value="A"> A. Giúp đỡ bạn khuyết tật</label>
+          <label><input type="radio" name="q63" value="B"> B. Thăm hỏi người già neo đơn</label>
+          <label><input type="radio" name="q63" value="C"> C. Thờ ơ, không quan tâm đến người đang gặp khó khăn</label>
+          <label><input type="radio" name="q63" value="D"> D. Tham gia từ thiện</label>
+        </div>
+        <div class="answer-key"><strong>Đáp án: C</strong> – Thờ ơ là biểu hiện trái với yêu thương.</div>
+      </div>
+
+      <div class="question" data-correct="B">
+        <div class="q-number">Câu 64</div>
+        <div class="q-text">Khi làm việc gì, để thành công cần:</div>
+        <div class="options">
+          <label><input type="radio" name="q64" value="A"> A. Chỉ có mục đích</label>
+          <label><input type="radio" name="q64" value="B"> B. Có mục đích rõ ràng, cách thực hiện và kiên trì thực hiện đến cùng</label>
+          <label><input type="radio" name="q64" value="C"> C. Chỉ cần may mắn</label>
+          <label><input type="radio" name="q64" value="D"> D. Bỏ dở khi gặp khó</label>
+        </div>
+        <div class="answer-key"><strong>Đáp án: B</strong> – Cần mục đích, cách làm và sự kiên trì.</div>
+      </div>
+
+      <div class="question" data-correct="A">
+        <div class="q-number">Câu 65</div>
+        <div class="q-text">Sự dối trá là nguyên nhân của:</div>
+        <div class="options">
+          <label><input type="radio" name="q65" value="A"> A. Những xung đột, đổ vỡ trong mối quan hệ</label>
+          <label><input type="radio" name="q65" value="B"> B. Sự gắn kết</label>
+          <label><input type="radio" name="q65" value="C"> C. Niềm tin</label>
+          <label><input type="radio" name="q65" value="D"> D. Hạnh phúc lâu dài</label>
+        </div>
+        <div class="answer-key"><strong>Đáp án: A</strong> – Dối trá gây xung đột và đổ vỡ.</div>
+      </div>
+
+      <div class="question" data-correct="C">
+        <div class="q-number">Câu 66</div>
+        <div class="q-text">Hùng băn khoăn có nên nói với cô giáo về hoàn cảnh khó khăn của Hà không. Em nên khuyên:</div>
+        <div class="options">
+          <label><input type="radio" name="q66" value="A"> A. Không bao giờ được nói</label>
+          <label><input type="radio" name="q66" value="B"> B. Nói công khai trước cả lớp</label>
+          <label><input type="radio" name="q66" value="C"> C. Nên trao đổi riêng với cô giáo để cô cảm thông và hỗ trợ, đồng thời giữ bí mật cá nhân của bạn</label>
+          <label><input type="radio" name="q66" value="D"> D. Kể cho tất cả bạn bè</label>
+        </div>
+        <div class="answer-key"><strong>Đáp án: C</strong> – Cần cân nhắc giữa tôn trọng sự thật và bảo vệ quyền riêng tư.</div>
+      </div>
+
+      <div class="question" data-correct="B">
+        <div class="q-number">Câu 67</div>
+        <div class="q-text">Người tự lập sẽ:</div>
+        <div class="options">
+          <label><input type="radio" name="q67" value="A"> A. Không bao giờ cần sự giúp đỡ</label>
+          <label><input type="radio" name="q67" value="B"> B. Tự tin đối mặt khó khăn và nỗ lực vươn lên</label>
+          <label><input type="radio" name="q67" value="C"> C. Phụ thuộc hoàn toàn vào may mắn</label>
+          <label><input type="radio" name="q67" value="D"> D. Chỉ tự lập khi lớn tuổi</label>
+        </div>
+        <div class="answer-key"><strong>Đáp án: B</strong> – Tự lập gắn với bản lĩnh và nỗ lực.</div>
+      </div>
+
+      <div class="question" data-correct="A">
+        <div class="q-number">Câu 68</div>
+        <div class="q-text">Anh Luận (dân tộc Mường) thể hiện tự lập bằng cách:</div>
+        <div class="options">
+          <label><input type="radio" name="q68" value="A"> A. Vừa học vừa làm thêm nhiều việc để trang trải và sau này kinh doanh tạo việc làm cho người khác</label>
+          <label><input type="radio" name="q68" value="B"> B. Chỉ nhờ gia đình hỗ trợ</label>
+          <label><input type="radio" name="q68" value="C"> C. Bỏ học đi làm</label>
+          <label><input type="radio" name="q68" value="D"> D. Không quan tâm đến quê hương</label>
+        </div>
+        <div class="answer-key"><strong>Đáp án: A</strong> – Anh vừa học vừa làm và tạo giá trị cho cộng đồng.</div>
+      </div>
+
+      <div class="question" data-correct="C">
+        <div class="q-number">Câu 69</div>
+        <div class="q-text">Khi tự nhận thức bản thân, em cần tránh:</div>
+        <div class="options">
+          <label><input type="radio" name="q69" value="A"> A. Lắng nghe góp ý</label>
+          <label><input type="radio" name="q69" value="B"> B. Ghi nhật ký</label>
+          <label><input type="radio" name="q69" value="C"> C. Chỉ chấp nhận những lời khen và từ chối mọi góp ý</label>
+          <label><input type="radio" name="q69" value="D"> D. Tham gia hoạt động mới</label>
+        </div>
+        <div class="answer-key"><strong>Đáp án: C</strong> – Cần lắng nghe cả góp ý để hoàn thiện.</div>
+      </div>
+
+      <div class="question" data-correct="B">
+        <div class="q-number">Câu 70</div>
+        <div class="q-text">Minh muốn hát trước lớp nhưng sợ bị chê. Để tự nhận thức tốt hơn, Minh nên:</div>
+        <div class="options">
+          <label><input type="radio" name="q70" value="A"> A. Không bao giờ hát</label>
+          <label><input type="radio" name="q70" value="B"> B. Dám thử sức, học hỏi từ phản hồi để biết năng lực thực sự của mình</label>
+          <label><input type="radio" name="q70" value="C"> C. Chỉ hát khi chắc chắn được khen</label>
+          <label><input type="radio" name="q70" value="D"> D. Nhờ bạn hát hộ</label>
+        </div>
+        <div class="answer-key"><strong>Đáp án: B</strong> – Cần dám thử để nhận thức đúng về bản thân.</div>
+      </div>
+
+      <div class="question" data-correct="A">
+        <div class="q-number">Câu 71</div>
+        <div class="q-text">Khi gặp người lạ cho bánh kẹo, đồ chơi rồi rủ trẻ về nhà, Lan nên:</div>
+        <div class="options">
+          <label><input type="radio" name="q71" value="A"> A. Báo ngay cho người lớn tin cậy</label>
+          <label><input type="radio" name="q71" value="B"> B. Đi theo vì tò mò</label>
+          <label><input type="radio" name="q71" value="C"> C. Nhận quà rồi im lặng</label>
+          <label><input type="radio" name="q71" value="D"> D. Không cần quan tâm</label>
+        </div>
+        <div class="answer-key"><strong>Đáp án: A</strong> – Đây là tình huống nguy hiểm cần báo người lớn.</div>
+      </div>
+
+      <div class="question" data-correct="C">
+        <div class="q-number">Câu 72</div>
+        <div class="q-text">Học sinh lớp 6 cần rèn luyện phẩm chất nào dưới đây?</div>
+        <div class="options">
+          <label><input type="radio" name="q72" value="A"> A. Chỉ học giỏi</label>
+          <label><input type="radio" name="q72" value="B"> B. Chỉ nghe lời</label>
+          <label><input type="radio" name="q72" value="C"> C. Yêu thương con người, siêng năng kiên trì, tôn trọng sự thật, tự lập, tự nhận thức…</label>
+          <label><input type="radio" name="q72" value="D"> D. Chỉ quan tâm đến bản thân</label>
+        </div>
+        <div class="answer-key"><strong>Đáp án: C</strong> – Đây là các phẩm chất cốt lõi trong chương trình.</div>
+      </div>
+
+      <div class="question" data-correct="B">
+        <div class="q-number">Câu 73</div>
+        <div class="q-text">Việc giữ gìn sách giáo khoa để dành tặng học sinh lớp sau thể hiện:</div>
+        <div class="options">
+          <label><input type="radio" name="q73" value="A"> A. Chỉ tiết kiệm tiền</label>
+          <label><input type="radio" name="q73" value="B"> B. Ý thức trách nhiệm, yêu thương và tiết kiệm</label>
+          <label><input type="radio" name="q73" value="C"> C. Không liên quan gì</label>
+          <label><input type="radio" name="q73" value="D"> D. Chỉ làm theo yêu cầu</label>
+        </div>
+        <div class="answer-key"><strong>Đáp án: B</strong> – Thể hiện trách nhiệm và tình yêu thương với các em sau.</div>
+      </div>
+
+      <div class="question" data-correct="A">
+        <div class="q-number">Câu 74</div>
+        <div class="q-text">Các hoạt động trong sách GDCD 6 được chỉ dẫn bằng ký hiệu nào?</div>
+        <div class="options">
+          <label><input type="radio" name="q74" value="A"> A. Khởi động – Khám phá – Luyện tập – Vận dụng</label>
+          <label><input type="radio" name="q74" value="B"> B. Chỉ có bài tập về nhà</label>
+          <label><input type="radio" name="q74" value="C"> C. Chỉ có lý thuyết</label>
+          <label><input type="radio" name="q74" value="D"> D. Không có cấu trúc rõ ràng</label>
+        </div>
+        <div class="answer-key"><strong>Đáp án: A</strong> – Cấu trúc hoạt động chuẩn của sách.</div>
+      </div>
+
+      <div class="question" data-correct="C">
+        <div class="q-number">Câu 75</div>
+        <div class="q-text">Sau khi học xong các bài, học sinh cần:</div>
+        <div class="options">
+          <label><input type="radio" name="q75" value="A"> A. Chỉ ghi nhớ để kiểm tra</label>
+          <label><input type="radio" name="q75" value="B"> B. Quên ngay sau khi học</label>
+          <label><input type="radio" name="q75" value="C"> C. Thường xuyên vận dụng những điều đã học vào cuộc sống hằng ngày</label>
+          <label><input type="radio" name="q75" value="D"> D. Chỉ áp dụng khi có người nhắc</label>
+        </div>
+        <div class="answer-key"><strong>Đáp án: C</strong> – Mục tiêu cuối cùng là vận dụng vào thực tiễn.</div>
+      </div>
+
+      <div class="question" data-correct="B">
+        <div class="q-number">Câu 76</div>
+        <div class="q-text">Dòng họ có truyền thống hiếu học thường:</div>
+        <div class="options">
+          <label><input type="radio" name="q76" value="A"> A. Không quan tâm đến học hành</label>
+          <label><input type="radio" name="q76" value="B"> B. Quan tâm, chăm lo việc học của con cháu và tự hào về thành tích học tập</label>
+          <label><input type="radio" name="q76" value="C"> C. Chỉ quan tâm đến tiền bạc</label>
+          <label><input type="radio" name="q76" value="D"> D. Cấm con cháu đi học</label>
+        </div>
+        <div class="answer-key"><strong>Đáp án: B</strong> – Như ví dụ dòng họ Đặng ở Sơn La.</div>
+      </div>
+
+      <div class="question" data-correct="A">
+        <div class="q-number">Câu 77</div>
+        <div class="q-text">Tình yêu thương con người được biểu hiện qua:</div>
+        <div class="options">
+          <label><input type="radio" name="q77" value="A"> A. Lời nói, việc làm và thái độ</label>
+          <label><input type="radio" name="q77" value="B"> B. Chỉ qua lời nói</label>
+          <label><input type="radio" name="q77" value="C"> C. Chỉ qua việc làm khi có lợi</label>
+          <label><input type="radio" name="q77" value="D"> D. Không cần biểu hiện</label>
+        </div>
+        <div class="answer-key"><strong>Đáp án: A</strong> – Biểu hiện ở lời nói, việc làm và thái độ.</div>
+      </div>
+
+      <div class="question" data-correct="C">
+        <div class="q-number">Câu 78</div>
+        <div class="q-text">Vân giảm cân thành công nhờ:</div>
+        <div class="options">
+          <label><input type="radio" name="q78" value="A"> A. Chỉ ăn kiêng một ngày</label>
+          <label><input type="radio" name="q78" value="B"> B. Nhờ thuốc giảm cân</label>
+          <label><input type="radio" name="q78" value="C"> C. Siêng năng tập luyện đều đặn kết hợp chế độ ăn khoa học</label>
+          <label><input type="radio" name="q78" value="D"> D. Không làm gì cả</label>
+        </div>
+        <div class="answer-key"><strong>Đáp án: C</strong> – Nhờ sự siêng năng và kiên trì.</div>
+      </div>
+
+      <div class="question" data-correct="B">
+        <div class="q-number">Câu 79</div>
+        <div class="q-text">“Thẳng thắn, thật thà thường thua thiệt” là câu nói:</div>
+        <div class="options">
+          <label><input type="radio" name="q79" value="A"> A. Đúng hoàn toàn</label>
+          <label><input type="radio" name="q79" value="B"> B. Không đúng; người trung thực được yêu quý, tin tưởng dù đôi khi chịu thiệt thòi tạm thời</label>
+          <label><input type="radio" name="q79" value="C"> C. Chỉ đúng với trẻ em</label>
+          <label><input type="radio" name="q79" value="D"> D. Không liên quan</label>
+        </div>
+        <div class="answer-key"><strong>Đáp án: B</strong> – Bố Toàn đã giải thích rõ điều này.</div>
+      </div>
+
+      <div class="question" data-correct="A">
+        <div class="q-number">Câu 80</div>
+        <div class="q-text">Tự lập không có nghĩa là:</div>
+        <div class="options">
+          <label><input type="radio" name="q80" value="A"> A. Không bao giờ nhờ sự giúp đỡ khi cần thiết và hợp lý</label>
+          <label><input type="radio" name="q80" value="B"> B. Tự làm việc của mình</label>
+          <label><input type="radio" name="q80" value="C"> C. Không ỷ lại</label>
+          <label><input type="radio" name="q80" value="D"> D. Có trách nhiệm với bản thân</label>
+        </div>
+        <div class="answer-key"><strong>Đáp án: A</strong> – Tự lập không loại trừ sự hỗ trợ hợp lý khi cần.</div>
+      </div>
+
+      <div class="question" data-correct="C">
+        <div class="q-number">Câu 81</div>
+        <div class="q-text">Câu chuyện “Con gà đại bàng” khuyên chúng ta:</div>
+        <div class="options">
+          <label><input type="radio" name="q81" value="A"> A. Nên tin hết lời người khác</label>
+          <label><input type="radio" name="q81" value="B"> B. Không nên có ước mơ</label>
+          <label><input type="radio" name="q81" value="C"> C. Phải nhận thức đúng về bản thân và dám theo đuổi tiềm năng của mình</label>
+          <label><input type="radio" name="q81" value="D"> D. Chỉ sống như người khác muốn</label>
+        </div>
+        <div class="answer-key"><strong>Đáp án: C</strong> – Bài học về tự nhận thức và tin vào bản thân.</div>
+      </div>
+
+      <div class="question" data-correct="B">
+        <div class="q-number">Câu 82</div>
+        <div class="q-text">Khi gặp tình huống nguy hiểm, điều quan trọng nhất là:</div>
+        <div class="options">
+          <label><input type="radio" name="q82" value="A"> A. Hoảng loạn</label>
+          <label><input type="radio" name="q82" value="B"> B. Bình tĩnh nhận biết và thực hiện cách ứng phó an toàn</label>
+          <label><input type="radio" name="q82" value="C"> C. Chạy lung tung</label>
+          <label><input type="radio" name="q82" value="D"> D. Giấu không nói với ai</label>
+        </div>
+        <div class="answer-key"><strong>Đáp án: B</strong> – Bình tĩnh và ứng phó đúng cách.</div>
+      </div>
+
+      <div class="question" data-correct="A">
+        <div class="q-number">Câu 83</div>
+        <div class="q-text">Phẩm chất “tôn trọng sự thật” giúp:</div>
+        <div class="options">
+          <label><input type="radio" name="q83" value="A"> A. Xây dựng niềm tin và mối quan hệ tốt đẹp</label>
+          <label><input type="radio" name="q83" value="B"> B. Khiến mọi người ghét bỏ</label>
+          <label><input type="radio" name="q83" value="C"> C. Chỉ có lợi cho bản thân</label>
+          <label><input type="radio" name="q83" value="D"> D. Không cần thiết</label>
+        </div>
+        <div class="answer-key"><strong>Đáp án: A</strong> – Tôn trọng sự thật xây dựng niềm tin.</div>
+      </div>
+
+      <div class="question" data-correct="C">
+        <div class="q-number">Câu 84</div>
+        <div class="q-text">Học sinh cần rèn luyện tính tự lập vì:</div>
+        <div class="options">
+          <label><input type="radio" name="q84" value="A"> A. Để không cần đi học</label>
+          <label><input type="radio" name="q84" value="B"> B. Để bố mẹ không phải quan tâm</label>
+          <label><input type="radio" name="q84" value="C"> C. Để tự tin, có trách nhiệm và thành công hơn trong cuộc sống</label>
+          <label><input type="radio" name="q84" value="D"> D. Chỉ để khoe với bạn bè</label>
+        </div>
+        <div class="answer-key"><strong>Đáp án: C</strong> – Tự lập giúp tự tin và thành công.</div>
+      </div>
+
+      <div class="question" data-correct="B">
+        <div class="q-number">Câu 85</div>
+        <div class="q-text">Một cách tốt để tự nhận thức bản thân là:</div>
+        <div class="options">
+          <label><input type="radio" name="q85" value="A"> A. Chỉ nhìn vào gương</label>
+          <label><input type="radio" name="q85" value="B"> B. Tự viết về mình, nhờ người khác viết về mình rồi so sánh và điều chỉnh</label>
+          <label><input type="radio" name="q85" value="C"> C. Không bao giờ tự đánh giá</label>
+          <label><input type="radio" name="q85" value="D"> D. Chỉ tin vào điểm số</label>
+        </div>
+        <div class="answer-key"><strong>Đáp án: B</strong> – Đây là cách khám phá chính mình được gợi ý trong sách.</div>
+      </div>
+
+      <div class="question" data-correct="A">
+        <div class="q-number">Câu 86</div>
+        <div class="q-text">Khi lớp tổ chức thăm hỏi bạn có hoàn cảnh khó khăn, em nên:</div>
+        <div class="options">
+          <label><input type="radio" name="q86" value="A"> A. Tham gia tích cực để thể hiện tình yêu thương</label>
+          <label><input type="radio" name="q86" value="B"> B. Từ chối vì không quen</label>
+          <label><input type="radio" name="q86" value="C"> C. Chỉ tham gia nếu được điểm</label>
+          <label><input type="radio" name="q86" value="D"> D. Phê bình bạn đó</label>
+        </div>
+        <div class="answer-key"><strong>Đáp án: A</strong> – Tham gia là biểu hiện yêu thương con người.</div>
+      </div>
+
+      <div class="question" data-correct="C">
+        <div class="q-number">Câu 87</div>
+        <div class="q-text">Siêng năng và kiên trì là phẩm chất cần thiết trong:</div>
+        <div class="options">
+          <label><input type="radio" name="q87" value="A"> A. Chỉ học tập</label>
+          <label><input type="radio" name="q87" value="B"> B. Chỉ lao động</label>
+          <label><input type="radio" name="q87" value="C"> C. Học tập, lao động và cuộc sống hằng ngày</label>
+          <label><input type="radio" name="q87" value="D"> D. Chỉ khi thi cử</label>
+        </div>
+        <div class="answer-key"><strong>Đáp án: C</strong> – Cần thiết trong mọi lĩnh vực cuộc sống.</div>
+      </div>
+
+      <div class="question" data-correct="B">
+        <div class="q-number">Câu 88</div>
+        <div class="q-text">Ga-li-lê bị buộc phải từ bỏ quan điểm nhưng vẫn nói “Dù sao Trái Đất vẫn quay!” thể hiện:</div>
+        <div class="options">
+          <label><input type="radio" name="q88" value="A"> A. Sự ngoan cố</label>
+          <label><input type="radio" name="q88" value="B"> B. Lòng tôn trọng sự thật khoa học và dũng cảm</label>
+          <label><input type="radio" name="q88" value="C"> C. Không quan tâm đến hậu quả</label>
+          <label><input type="radio" name="q88" value="D"> D. Chỉ muốn chống đối</label>
+        </div>
+        <div class="answer-key"><strong>Đáp án: B</strong> – Đây là biểu tượng của tôn trọng sự thật.</div>
+      </div>
+
+      <div class="question" data-correct="A">
+        <div class="q-number">Câu 89</div>
+        <div class="q-text">Học sinh lớp 6 cần biết tự lập để:</div>
+        <div class="options">
+          <label><input type="radio" name="q89" value="A"> A. Chuẩn bị cho cuộc sống độc lập sau này và có trách nhiệm với bản thân</label>
+          <label><input type="radio" name="q89" value="B"> B. Không cần bố mẹ nữa</label>
+          <label><input type="radio" name="q89" value="C"> C. Chỉ để được khen</label>
+          <label><input type="radio" name="q89" value="D"> D. Tránh phải làm việc nhà</label>
+        </div>
+        <div class="answer-key"><strong>Đáp án: A</strong> – Tự lập là nền tảng cho sự phát triển cá nhân.</div>
+      </div>
+
+      <div class="question" data-correct="C">
+        <div class="q-number">Câu 90</div>
+        <div class="q-text">Tự nhận thức bản thân giúp em:</div>
+        <div class="options">
+          <label><input type="radio" name="q90" value="A"> A. Tự ti về điểm yếu</label>
+          <label><input type="radio" name="q90" value="B"> B. Kiêu ngạo về điểm mạnh</label>
+          <label><input type="radio" name="q90" value="C"> C. Biết mình để hoàn thiện và phát triển bản thân một cách phù hợp</label>
+          <label><input type="radio" name="q90" value="D"> D. Không cần thay đổi gì</label>
+        </div>
+        <div class="answer-key"><strong>Đáp án: C</strong> – Mục đích là để hoàn thiện bản thân.</div>
+      </div>
+
+      <div class="question" data-correct="B">
+        <div class="q-number">Câu 91</div>
+        <div class="q-text">Khi gặp cháy, hành động ưu tiên là:</div>
+        <div class="options">
+          <label><input type="radio" name="q91" value="A"> A. Cứu tài sản trước</label>
+          <label><input type="radio" name="q91" value="B"> B. Bảo vệ tính mạng, thoát hiểm an toàn</label>
+          <label><input type="radio" name="q91" value="C"> C. Chụp ảnh đăng mạng</label>
+          <label><input type="radio" name="q91" value="D"> D. Ở lại chữa cháy một mình</label>
+        </div>
+        <div class="answer-key"><strong>Đáp án: B</strong> – Tính mạng là ưu tiên số một.</div>
+      </div>
+
+      <div class="question" data-correct="A">
+        <div class="q-number">Câu 92</div>
+        <div class="q-text">Quyền trẻ em cần được:</div>
+        <div class="options">
+          <label><input type="radio" name="q92" value="A"> A. Tôn trọng, bảo vệ và thực hiện bởi mọi người trong xã hội</label>
+          <label><input type="radio" name="q92" value="B"> B. Chỉ nhà nước lo</label>
+          <label><input type="radio" name="q92" value="C"> C. Chỉ bố mẹ lo</label>
+          <label><input type="radio" name="q92" value="D"> D. Trẻ em tự đòi hỏi</label>
+        </div>
+        <div class="answer-key"><strong>Đáp án: A</strong> – Cần sự chung tay của toàn xã hội.</div>
+      </div>
+
+      <div class="question" data-correct="C">
+        <div class="q-number">Câu 93</div>
+        <div class="q-text">Tiết kiệm không chỉ là tiết kiệm tiền mà còn là:</div>
+        <div class="options">
+          <label><input type="radio" name="q93" value="A"> A. Chỉ không mua sắm</label>
+          <label><input type="radio" name="q93" value="B"> B. Chỉ dành cho người nghèo</label>
+          <label><input type="radio" name="q93" value="C"> C. Sử dụng hợp lý thời gian, sức lực, tài nguyên và mọi nguồn lực</label>
+          <label><input type="radio" name="q93" value="D"> D. Không cần thiết</label>
+        </div>
+        <div class="answer-key"><strong>Đáp án: C</strong> – Tiết kiệm mang nghĩa rộng.</div>
+      </div>
+
+      <div class="question" data-correct="B">
+        <div class="q-number">Câu 94</div>
+        <div class="q-text">Công dân có nghĩa vụ gì cơ bản?</div>
+        <div class="options">
+          <label><input type="radio" name="q94" value="A"> A. Chỉ có quyền, không có nghĩa vụ</label>
+          <label><input type="radio" name="q94" value="B"> B. Tôn trọng và thực hiện pháp luật, đóng góp xây dựng đất nước…</label>
+          <label><input type="radio" name="q94" value="C"> C. Chỉ làm theo ý thích</label>
+          <label><input type="radio" name="q94" value="D"> D. Không cần quan tâm đến xã hội</label>
+        </div>
+        <div class="answer-key"><strong>Đáp án: B</strong> – Công dân có cả quyền và nghĩa vụ.</div>
+      </div>
+
+      <div class="question" data-correct="A">
+        <div class="q-number">Câu 95</div>
+        <div class="q-text">Để giữ gìn truyền thống gia đình, mỗi người cần:</div>
+        <div class="options">
+          <label><input type="radio" name="q95" value="A"> A. Tìm hiểu, tự hào và có hành động cụ thể phù hợp với khả năng</label>
+          <label><input type="radio" name="q95" value="B"> B. Chỉ kể chuyện</label>
+          <label><input type="radio" name="q95" value="C"> C. Không cần làm gì</label>
+          <label><input type="radio" name="q95" value="D"> D. So sánh để hơn người khác</label>
+        </div>
+        <div class="answer-key"><strong>Đáp án: A</strong> – Cần cả nhận thức và hành động.</div>
+      </div>
+
+      <div class="question" data-correct="C">
+        <div class="q-number">Câu 96</div>
+        <div class="q-text">Yêu thương con người là truyền thống quý báu của:</div>
+        <div class="options">
+          <label><input type="radio" name="q96" value="A"> A. Chỉ một số dân tộc</label>
+          <label><input type="radio" name="q96" value="B"> B. Chỉ người giàu</label>
+          <label><input type="radio" name="q96" value="C"> C. Dân tộc Việt Nam</label>
+          <label><input type="radio" name="q96" value="D"> D. Không phải truyền thống</label>
+        </div>
+        <div class="answer-key"><strong>Đáp án: C</strong> – Đây là truyền thống quý báu cần giữ gìn và phát huy.</div>
+      </div>
+
+      <div class="question" data-correct="B">
+        <div class="q-number">Câu 97</div>
+        <div class="q-text">Khi gặp khó khăn trong học tập, em nên:</div>
+        <div class="options">
+          <label><input type="radio" name="q97" value="A"> A. Bỏ cuộc ngay</label>
+          <label><input type="radio" name="q97" value="B"> B. Kiên trì tìm nhiều cách khác nhau để vượt qua</label>
+          <label><input type="radio" name="q97" value="C"> C. Đổ lỗi cho thầy cô</label>
+          <label><input type="radio" name="q97" value="D"> D. Chỉ học những môn dễ</label>
+        </div>
+        <div class="answer-key"><strong>Đáp án: B</strong> – Kiên trì là chìa khóa thành công.</div>
+      </div>
+
+      <div class="question" data-correct="A">
+        <div class="q-number">Câu 98</div>
+        <div class="q-text">Nói thật với thái độ dũng cảm, khéo léo, tinh tế và nhân ái là cách:</div>
+        <div class="options">
+          <label><input type="radio" name="q98" value="A"> A. Tôn trọng sự thật đúng đắn</label>
+          <label><input type="radio" name="q98" value="B"> B. Nói dối</label>
+          <label><input type="radio" name="q98" value="C"> C. Làm mất lòng người khác</label>
+          <label><input type="radio" name="q98" value="D"> D. Không cần thiết</label>
+        </div>
+        <div class="answer-key"><strong>Đáp án: A</strong> – Cần kết hợp trung thực với sự tinh tế.</div>
+      </div>
+
+      <div class="question" data-correct="C">
+        <div class="q-number">Câu 99</div>
+        <div class="q-text">Rèn luyện tính tự lập ngay từ khi còn nhỏ giúp:</div>
+        <div class="options">
+          <label><input type="radio" name="q99" value="A"> A. Không cần học hành</label>
+          <label><input type="radio" name="q99" value="B"> B. Phụ thuộc nhiều hơn</label>
+          <label><input type="radio" name="q99" value="C"> C. Hình thành thói quen tốt và sẵn sàng cho cuộc sống sau này</label>
+          <label><input type="radio" name="q99" value="D"> D. Chỉ tốt cho một số người</label>
+        </div>
+        <div class="answer-key"><strong>Đáp án: C</strong> – Càng sớm càng tốt.</div>
+      </div>
+
+      <div class="question" data-correct="B">
+        <div class="q-number">Câu 100</div>
+        <div class="q-text">Mục tiêu cuối cùng của việc học Giáo dục công dân là:</div>
+        <div class="options">
+          <label><input type="radio" name="q100" value="A"> A. Chỉ để đạt điểm cao</label>
+          <label><input type="radio" name="q100" value="B"> B. Hình thành phẩm chất, năng lực và vận dụng vào cuộc sống để trở thành công dân tốt</label>
+          <label><input type="radio" name="q100" value="C"> C. Chỉ để thi cử</label>
+          <label><input type="radio" name="q100" value="D"> D. Không cần vận dụng</label>
+        </div>
+        <div class="answer-key"><strong>Đáp án: B</strong> – Học để vận dụng và trở thành công dân tốt.</div>
+      </div>
+    </div>
+
+  </div><!-- end quiz-section -->
+
+  <div class="result-area">
+    <div id="score-display">Bạn chưa làm bài. Hãy chọn đáp án rồi nhấn nút bên dưới.</div>
+    <button class="btn" onclick="checkAnswers()">Xem kết quả</button>
+    <button class="btn btn-secondary" onclick="resetQuiz()">Làm lại</button>
+  </div>
+
+  <footer>
+    Đề cương trắc nghiệm dựa trên SGK Giáo dục công dân 6 – Kết nối tri thức với cuộc sống<br>
+    Dành cho học sinh và giáo viên tham khảo ôn tập.
+  </footer>
+</div>
+
+<script>
+function showLesson(id, btn) {
+  // Ẩn tất cả lesson-block
+  document.querySelectorAll('.lesson-block').forEach(block => {
+    block.classList.remove('active');
+  });
+
+  // Hiện block được chọn
+  if (id === 'all') {
+    document.querySelectorAll('.lesson-block').forEach(block => {
+      block.classList.add('active');
+    });
+  } else {
+    const target = document.getElementById(id);
+    if (target) target.classList.add('active');
+  }
+
+  // Cập nhật trạng thái nút
+  document.querySelectorAll('.menu-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+
+  // Cuộn lên đầu phần câu hỏi
+  document.querySelector('.quiz-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function checkAnswers() {
+  // Chỉ chấm những câu đang hiển thị
+  const visibleQuestions = document.querySelectorAll('.lesson-block.active .question');
+  let correctCount = 0;
+  let total = visibleQuestions.length;
+
+  if (total === 0) {
+    document.getElementById('score-display').textContent = 'Không có câu hỏi nào đang hiển thị.';
+    return;
+  }
+
+  visibleQuestions.forEach(q => {
+    const correct = q.getAttribute('data-correct');
+    const selected = q.querySelector('input[type="radio"]:checked');
+    q.classList.remove('correct', 'wrong', 'show-answer');
+
+    if (selected) {
+      if (selected.value === correct) {
+        q.classList.add('correct');
+        correctCount++;
+      } else {
+        q.classList.add('wrong');
+      }
+    } else {
+      q.classList.add('wrong');
+    }
+    q.classList.add('show-answer');
+  });
+
+  const percent = Math.round((correctCount / total) * 100);
+  let message = `Bạn đúng ${correctCount}/${total} câu (${percent}%). `;
+  if (percent >= 90) message += 'Xuất sắc! 👏';
+  else if (percent >= 70) message += 'Khá tốt! Tiếp tục cố gắng nhé!';
+  else if (percent >= 50) message += 'Cần ôn lại thêm một số phần.';
+  else message += 'Hãy xem lại đáp án và ôn kỹ hơn nhé!';
+
+  document.getElementById('score-display').textContent = message;
+  document.getElementById('score-display').scrollIntoView({ behavior: 'smooth' });
+}
+
+function resetQuiz() {
+  const questions = document.querySelectorAll('.question');
+  questions.forEach(q => {
+    q.classList.remove('correct', 'wrong', 'show-answer');
+    const radios = q.querySelectorAll('input[type="radio"]');
+    radios.forEach(r => r.checked = false);
+  });
+  document.getElementById('score-display').textContent = 'Bạn chưa làm bài. Hãy chọn đáp án. Đáp án sẽ hiện ngay dưới mỗi câu.';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// Hiện đáp án ngay khi chọn đáp án
+document.addEventListener('DOMContentLoaded', () => {
+  // Mặc định hiện tất cả bài
+  showLesson('all', document.querySelector('.menu-btn'));
+
+  // Lắng nghe sự kiện chọn radio
+  document.querySelectorAll('.question input[type="radio"]').forEach(radio => {
+    radio.addEventListener('change', function() {
+      const question = this.closest('.question');
+      const correct = question.getAttribute('data-correct');
+      const selected = this.value;
+
+      question.classList.remove('correct', 'wrong');
+
+      if (selected === correct) {
+        question.classList.add('correct');
+      } else {
+        question.classList.add('wrong');
+      }
+      question.classList.add('show-answer');
+    });
+  });
+});
+</script>
+</body>
+</html>
